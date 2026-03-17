@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <groupId>com.onlineshop</groupId>
+        <artifactId>online-shop</artifactId>
+        <version>1.0.0-SNAPSHOT</version>
+    </parent>
+
+    <artifactId>api-gateway</artifactId>
+    <name>Online Shop — API Gateway</name>
+    <description>Single entry point for all client requests, routes to downstream services</description>
+
+    <dependencies>
+        <!--
+            Spring Cloud Gateway — the "front door" of our system.
+            All client requests go through here, and the gateway routes them
+            to the correct microservice. Benefits:
+            - Single URL for clients (no need to know individual service ports)
+            - Central place for cross-cutting concerns (auth, rate limiting, logging)
+            - Load balancing across service instances
+        -->
+        <dependency>
+            <groupId>org.springframework.cloud</groupId>
+            <artifactId>spring-cloud-starter-gateway</artifactId>
+        </dependency>
+
+        <!--
+            Eureka Client — so the gateway can discover services by name
+            instead of hard-coded URLs. When we write "lb://product-service",
+            the gateway asks Eureka where product-service lives.
+        -->
+        <dependency>
+            <groupId>org.springframework.cloud</groupId>
+            <artifactId>spring-cloud-starter-netflix-eureka-client</artifactId>
+        </dependency>
+    </dependencies>
+</project>

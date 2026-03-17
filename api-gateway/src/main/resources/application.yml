@@ -1,0 +1,43 @@
+# ============================================================
+# API Gateway Configuration
+# ============================================================
+
+server:
+  port: 8080   # The public-facing port — clients only talk to this port
+
+spring:
+  application:
+    name: api-gateway   # Service name for Eureka registration
+
+  # --- Gateway Route Definitions ---
+  # Each route has:
+  #   id       — a friendly name (for logs/debugging)
+  #   uri      — where to send the request. "lb://" means "load-balanced via Eureka"
+  #   predicates — conditions that must match for this route to apply
+  cloud:
+    gateway:
+      routes:
+        # Route 1: Forward product requests to the Product Service
+        - id: product-service
+          uri: lb://product-service          # "lb://" = ask Eureka for the address
+          predicates:
+            - Path=/api/products/**          # Match any URL starting with /api/products/
+
+        # Route 2: Forward order requests to the Order Service
+        - id: order-service
+          uri: lb://order-service
+          predicates:
+            - Path=/api/orders/**
+
+      # --- Discovery-based routing (fallback) ---
+      # If enabled, the gateway can auto-route based on service name even without
+      # explicit route definitions. We keep it disabled for explicit control.
+      discovery:
+        locator:
+          enabled: false
+
+# --- Eureka Client settings ---
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka/   # Where to find the Eureka server

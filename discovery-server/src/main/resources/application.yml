@@ -1,0 +1,28 @@
+# ============================================================
+# Discovery Server (Eureka) Configuration
+# ============================================================
+
+server:
+  port: 8761   # The standard port for Eureka — you'll access the dashboard at http://localhost:8761
+
+spring:
+  application:
+    name: discovery-server   # This is how this service identifies itself
+
+# --- Eureka-specific settings ---
+eureka:
+  instance:
+    hostname: localhost
+
+  client:
+    # register-with-eureka: false
+    #   → Eureka is the registry itself, so it does NOT need to register with anyone.
+    #     (Without this, it would try to register with itself and log confusing errors.)
+    register-with-eureka: false
+
+    # fetch-registry: false
+    #   → It doesn't need to fetch the registry from another Eureka (we only have one).
+    fetch-registry: false
+
+    service-url:
+      defaultZone: http://${eureka.instance.hostname}:${server.port}/eureka/
